@@ -11,3 +11,21 @@ class ServiceDepartamentos:
         self.conexion.commit()
         cursor.close()
         return registros
+
+    def eliminarDepartamento(self, iddepartamento):
+        sql = "delete from dept where dept_no=:id"
+        cursor = self.conexion.cursor()
+        cursor.execute(sql, (iddepartamento, ))
+        registros = cursor.rowcount
+        self.conexion.commit()
+        cursor.close()
+        return registros
+
+    def updateDepartamento(self, id, nuevonombre, nuevalocalidad):
+        sql = "update dept set dnombre=:nom, loc=:loc where dept_no=:id"
+        cursor = self.conexion.cursor()
+        cursor.execute(sql, (nuevonombre, nuevalocalidad, id, ))
+        registros = cursor.rowcount
+        self.conexion.commit()
+        cursor.close()
+        return registros
