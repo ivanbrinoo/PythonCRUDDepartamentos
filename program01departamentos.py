@@ -1,9 +1,10 @@
 from services.servicedepartamentos import ServiceDepartamentos
 print("CRUD Departamentos")
 service = ServiceDepartamentos()
-print("1.- Insertar Departamento")
-print("2.- Eliminar Departamento")
-print("3.- Modificar Departamento")
+print("1.- Insertar departamento")
+print("2.- Eliminar departamento")
+print("3.- Modificar departamento")
+print("4.- Buscar departamento")
 print("Seleccione una opcion: ")
 opcion = int(input())
 if opcion == 1:
@@ -22,5 +23,9 @@ elif opcion == 3:
     localidad = input("Ingresa la nueva localidad: ")
     respuesta = service.updateDepartamento(id, nombre, localidad)
     print(f"Departamento actualizado {respuesta}")
+elif opcion == 4:
+    id = int(input("Introduce el ID a buscar:"))
+    departamento = service.buscarDepartamento(id)
+    print(f"{departamento.numero} - {departamento.nombre} - {departamento.localidad}")
 
 print("Fin del programa")

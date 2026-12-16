@@ -1,4 +1,5 @@
 import oracledb
+from models.departamento import Departamento
 class ServiceDepartamentos:
     def __init__(self):
         self.conexion = oracledb.connect(user="system", password="oracle", dsn="localhost/xe")
@@ -29,3 +30,17 @@ class ServiceDepartamentos:
         self.conexion.commit()
         cursor.close()
         return registros
+
+    def buscarDepartamento(self, iddepartamento):
+        sql = "select * from dept where dept_no=:id"
+        cursor = self.conexion.cursor()
+        cursor.execute(sql, (iddepartamento, ))
+        row = cursor.fetchone()
+        model = Departamento()
+        model.numero = row[0]
+        model.nombre = row[1]
+        model.localidad = row[2]
+        cursor.close()
+        return model
+
+
