@@ -1,3 +1,4 @@
+from utils.drawempleados import dibujarEmpleados
 from services.serviceempleados import ServiceEmpleados
 
 print("Program empleados Oracle")
@@ -12,8 +13,7 @@ opcion = int(input())
 
 if opcion == 1:
     lista = service.mostrarEmpleados()
-    for emp in lista:
-        print(f"{emp.idempleado} // {emp.apellido} // {emp.oficio} // {emp.salario} // {emp.departamento}")
+    dibujarEmpleados(lista)
 
 elif opcion == 2:
     id = int(input("Ingrese el id a buscar: "))
@@ -23,8 +23,7 @@ elif opcion == 2:
 elif opcion == 3:
     id = int(input("Ingrese el id a buscar: "))
     lista = service.getEmpleadosDepartamento(id)
-    for emp in lista:
-        print(f"{emp.idempleado} // {emp.apellido} // {emp.oficio} // {emp.salario} // {emp.departamento}")
+    dibujarEmpleados(lista)
 
 elif opcion == 4:
     oficio = input("Ingrese el oficio: ")
@@ -35,7 +34,6 @@ elif opcion == 4:
 elif opcion == 5:
     oficio = input("Ingrese el oficio a buscar: ")
     lista = service.getEmpleadosOficio(oficio)
-    for emp in lista:
-        print(f"{emp.idempleado} // {emp.apellido} // {emp.oficio} // {emp.salario} // {emp.departamento}")
+    dibujarEmpleados(lista)
 
 print("Fin de programa")
