@@ -53,7 +53,7 @@ class ServiceEmpleados:
     def incrementarSalario(self, oficio, incremento):
         sql = "update emp set SALARIO = SALARIO + :inc where UPPER(OFICIO) = UPPER(:oficio)"
         cursor = self.conexion.cursor()
-        cursor.execute(sql, (incremento, oficio))
+        cursor.execute(sql, (incremento, oficio, ))
         registros = cursor.rowcount
         self.conexion.commit()
         cursor.close()
